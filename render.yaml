@@ -1,0 +1,14 @@
+# CekDulu — free Render web service (no build step, no dependencies, no keys)
+services:
+  - type: web
+    name: cekdulu
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Optional, set in the Render dashboard only — never commit a key:
+      # COINGECKO_API_KEY, COINGECKO_API_KEY_TYPE (pro|demo), SOLANA_RPC_URL
