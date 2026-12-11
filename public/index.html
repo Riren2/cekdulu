@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CekDulu — cek token Solana sebelum beli</title>
+<meta name="description" content="Tempel alamat token Solana, masukkan nominal Rupiah, dapat satu kesimpulan jelas sebelum beli. Data CoinGecko + Solana, tanpa wallet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b3d2e'/%3E%3Cpath d='M30 52l14 14 26-32' stroke='%23b8f135' stroke-width='11' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M28 53l15 15 29-36" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span>Cek<b>Dulu</b></span>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-id" class="on" type="button">ID</button>
+    <button id="lang-en" type="button">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker" data-i18n="kicker"></p>
+    <h1 data-i18n-html="headline"></h1>
+    <p class="sub" data-i18n="sub"></p>
+    <ul class="trust">
+      <li data-i18n="trust1"></li>
+      <li data-i18n="trust2"></li>
+      <li data-i18n="trust3"></li>
+    </ul>
+  </section>
+
+  <section class="card form-card" aria-label="Cek token">
+    <label for="mint" data-i18n="mintLabel"></label>
+    <div class="mintrow">
+      <input id="mint" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+             placeholder="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">
+      <button id="paste" type="button" class="ghost" data-i18n="paste"></button>
+    </div>
+    <div class="examples">
+      <span data-i18n="try"></span>
+      <button type="button" data-mint="So11111111111111111111111111111111111111112">SOL</button>
+      <button type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+      <button type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+    </div>
+
+    <label for="amount" data-i18n="amountLabel"></label>
+    <div class="amountrow">
+      <span class="rp">Rp</span>
+      <input id="amount" type="text" inputmode="numeric" autocomplete="off" value="500.000">
+    </div>
+    <div class="chips">
+      <button type="button" data-amount="100000">100 rb</button>
+      <button type="button" data-amount="500000">500 rb</button>
+      <button type="button" data-amount="1000000">1 jt</button>
+      <button type="button" data-amount="5000000">5 jt</button>
+      <button type="button" data-amount="25000000">25 jt</button>
+    </div>
+
+    <button id="go" type="button" class="go"><span data-i18n="go"></span></button>
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <p class="fine" data-i18n="noWallet"></p>
+  </section>
+
+  <section id="loading" class="card loading" hidden aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p data-i18n="loading"></p>
+  </section>
+
+  <section id="result" hidden aria-live="polite"></section>
+
+  <section class="how">
+    <h2 data-i18n="howTitle"></h2>
+    <div class="steps">
+      <article><span>1</span><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p></article>
+      <article><span>2</span><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></article>
+      <article><span>3</span><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="attrib">
+    <span data-i18n="dataBy"></span>
+    <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> ·
+    <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> ·
+    <span>Solana public RPC</span>
+  </p>
+  <p class="fine" data-i18n="footerNote"></p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
